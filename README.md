@@ -72,6 +72,8 @@ Tidak perlu paham pemrograman. Semua yang diganti ada di satu file, `config.js`.
 
 Kalau halaman kosong atau tombol tidak muncul, biasanya ada koma atau tanda kutip yang terhapus. Bandingkan dengan contoh di atas, atau unduh ulang `config.js` dari repo ini dan ulangi pelan-pelan.
 
+Kalau tombol muncul tapi order tidak sampai, buka console browser (F12, tab Console). Chatbot menulis peringatan bahasa awam di sana kalau ada yang keliru di `config.js`: nomor WhatsApp masih nomor contoh atau diawali `0`, katalog kosong, `id` produk dobel, atau `harga` tertulis pakai kutip. Peringatan itu cuma buat kamu yang memasang, pelanggan tidak melihatnya, dan chatbot tetap jalan.
+
 ## Cara kerja
 
 - Quick reply untuk katalog, harga, jam buka, lokasi, cara pesan, pembayaran, pengiriman, dan keranjang

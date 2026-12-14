@@ -14,6 +14,12 @@
     return;
   }
 
+  // Peringatan config buat yang memasang, tampil di console browser.
+  // Widget tetap jalan walau ada peringatan.
+  logic.periksaConfig(config).forEach(function (pesan) {
+    console.warn("Chatbot FAQ: " + pesan);
+  });
+
   var keranjang = [];
 
   var QUICK_REPLIES = [

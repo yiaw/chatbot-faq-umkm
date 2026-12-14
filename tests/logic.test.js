@@ -90,3 +90,45 @@ test("config contoh memakai nomor placeholder yang jelas", () => {
   assert.ok(config.katalog.length >= 3);
   assert.match(config.namaToko, /Contoh/);
 });
+
+test("periksaConfig menangkap kesalahan pemula yang paling sering", () => {
+  const peringatan = logic.periksaConfig({
+    namaToko: "",
+    whatsapp: "0812-3456-7890",
+    katalog: [
+      { id: "nasi", nama: "Nasi Ayam", harga: "15000", satuan: "porsi" },
+      { id: "nasi", nama: "", harga: 0, satuan: "" },
+    ],
+  });
+  assert.ok(peringatan.some((p) => /namaToko/.test(p)));
+  assert.ok(peringatan.some((p) => /diawali 0/.test(p)));
+  assert.ok(peringatan.some((p) => /tanpa kutip/.test(p)));
+  assert.ok(peringatan.some((p) => /dua produk/.test(p)));
+});
+
+test("periksaConfig mengingatkan nomor contoh dan katalog kosong", () => {
+  assert.ok(
+    logic.periksaConfig({ namaToko: "Toko", whatsapp: "6281200000000", katalog: [] })
+      .some((p) => /nomor contoh/.test(p))
+  );
+  assert.ok(
+    logic.periksaConfig({ namaToko: "Toko", whatsapp: "6281234567890", katalog: [] })
+      .some((p) => /katalog masih kosong/.test(p))
+  );
+  assert.deepEqual(logic.periksaConfig(null).length, 1);
+});
+
+test("periksaConfig diam kalau config sudah benar", () => {
+  assert.deepEqual(
+    logic.periksaConfig({
+      namaToko: "Warung Berkah",
+      whatsapp: "6281234567890",
+      katalog: [{ id: "nasi-ayam", nama: "Nasi Ayam", harga: 15000, satuan: "porsi" }],
+    }),
+    []
+  );
+  // config contoh cuma kena satu peringatan: nomornya masih contoh
+  const contoh = logic.periksaConfig(config);
+  assert.equal(contoh.length, 1);
+  assert.match(contoh[0], /nomor contoh/);
+});

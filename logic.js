@@ -122,7 +122,61 @@
     return baris.join("\n");
   }
 
+  // Periksa config toko, kembalikan daftar peringatan bahasa awam.
+  // Kosong artinya config siap. Tidak melempar error: widget tetap jalan,
+  // peringatan cuma ditampilkan di console buat yang memasang.
+  function periksaConfig(config) {
+    var peringatan = [];
+    if (!config || typeof config !== "object") {
+      return ["config.js belum terbaca, pastikan file itu dimuat sebelum chatbot.js."];
+    }
+    if (!String(config.namaToko || "").trim()) {
+      peringatan.push("namaToko masih kosong, isi nama toko kamu di config.js.");
+    }
+    var wa = String(config.whatsapp || "").trim();
+    var digitWa = wa.replace(/[^0-9]/g, "");
+    if (!wa) {
+      peringatan.push("whatsapp masih kosong, order pelanggan tidak akan sampai ke admin.");
+    } else if (digitWa === "6281200000000") {
+      peringatan.push("whatsapp masih nomor contoh 6281200000000, ganti dengan nomor admin toko kamu.");
+    } else if (digitWa.charAt(0) === "0") {
+      peringatan.push("whatsapp diawali 0, ganti awalan 0 jadi 62, contoh 0812 ditulis 62812.");
+    } else if (digitWa.length < 10 || digitWa.length > 15) {
+      peringatan.push("whatsapp kelihatan kependekan atau kepanjangan, periksa lagi nomornya.");
+    }
+    var katalog = config.katalog;
+    if (!Array.isArray(katalog) || katalog.length === 0) {
+      peringatan.push("katalog masih kosong, tambahkan minimal satu produk di config.js.");
+    } else {
+      var idTerlihat = {};
+      for (var i = 0; i < katalog.length; i++) {
+        var p = katalog[i] || {};
+        var label = p.nama ? "produk \"" + p.nama + "\"" : "produk baris ke-" + (i + 1);
+        if (!String(p.id || "").trim()) {
+          peringatan.push(label + " belum punya id, isi nama pendek tanpa spasi.");
+        } else if (idTerlihat[p.id]) {
+          peringatan.push("id \"" + p.id + "\" dipakai dua produk, tiap produk harus beda id.");
+        } else {
+          idTerlihat[p.id] = true;
+        }
+        if (!String(p.nama || "").trim()) {
+          peringatan.push(label + " belum punya nama yang dibaca pelanggan.");
+        }
+        if (typeof p.harga !== "number" || !(p.harga > 0)) {
+          peringatan.push(
+            label + " harganya belum angka positif, tulis angka saja tanpa kutip dan tanpa titik, contoh 15000."
+          );
+        }
+        if (!String(p.satuan || "").trim()) {
+          peringatan.push(label + " belum punya satuan, contoh porsi, gelas, atau pcs.");
+        }
+      }
+    }
+    return peringatan;
+  }
+
   var api = {
+    periksaConfig: periksaConfig,
     formatRupiah: formatRupiah,
     normalisasi: normalisasi,
     cocokkanIntent: cocokkanIntent,
