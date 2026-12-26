@@ -1,20 +1,34 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Logo Chatbot FAQ UMKM"></p>
+<p align="center"><img src="assets/logo.svg" width="96" alt="Chatbot FAQ UMKM logo"></p>
 
 # Chatbot FAQ UMKM
 
-**▶ Coba demo langsung, tanpa pasang apa pun: https://yiaw.github.io/chatbot-faq-umkm/**
+A rule-based FAQ chatbot for small business websites, with a product catalog, a cart, and order summaries sent to WhatsApp.
 
-Bisa dibuka dari HP. Tekan tombol **Tanya toko** di pojok kanan bawah, tanya katalog atau harga, susun keranjang, lalu lihat ringkasan order yang siap dikirim ke WhatsApp. Demo memakai toko fiktif berlabel contoh, Kedai Kopi Senja. Tokonya tidak nyata.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![No build step](https://img.shields.io/badge/build-none-green)](#installation)
 
-Chatbot tanya jawab sederhana untuk website usaha kecil. Pelanggan bisa bertanya soal katalog, harga, jam buka, lokasi, cara pesan, pembayaran, dan pengiriman, menyusun keranjang dari katalog, lalu mengirim ringkasan order ke WhatsApp admin.
+**Live demo, nothing to install: https://yiaw.github.io/chatbot-faq-umkm/**
 
-Vanilla HTML, CSS, dan JavaScript. Tanpa build step, tanpa dependensi, tanpa server. Tempel di website mana pun.
+It works on a phone. Tap the **Tanya toko** ("Ask the shop") button in the bottom right corner, ask about the catalog or prices, build a cart, and see the order summary ready to send to WhatsApp. The demo uses a fictional shop, Kedai Kopi Senja. The shop is not real.
 
-## Cara pakai, 3 langkah
+> Indonesian context: this chatbot is built for Indonesian small businesses (UMKM), where orders commonly close over WhatsApp. The chat interface, keyword matching, and config comments are in Indonesian, and prices are in rupiah.
 
-1. Salin empat file ini ke website kamu: `config.js`, `logic.js`, `chatbot.js`, `chatbot.css`.
-2. Ganti isi `config.js` dengan data toko kamu, terutama nomor WhatsApp. Nomor `6281200000000` di file itu hanya contoh dan wajib diganti.
-3. Tempel potongan ini sebelum `</body>` di halaman kamu:
+Vanilla HTML, CSS, and JavaScript. No build step, no dependencies, no server. Embed it in any website.
+
+## Features
+
+- Quick replies for catalog, prices, opening hours, location, how to order, payment, delivery, and the cart.
+- Free-text questions matched against Indonesian keywords in `logic.js`.
+- A cart built from the "+ Keranjang" button on each product in the catalog.
+- Order summaries that open a `wa.me` link with the message pre-filled, so the customer only presses send in WhatsApp.
+- Friendly console warnings for common config mistakes: the placeholder WhatsApp number left unchanged, a number starting with `0`, an empty catalog, duplicate product ids, or a price written as a string. Customers never see these warnings, and the chatbot keeps running.
+- Pure logic (intent matching, rupiah formatting, cart, order summary) kept separate in `logic.js` and covered by Node's built-in test runner.
+
+## Installation
+
+1. Copy these four files into your website: `config.js`, `logic.js`, `chatbot.js`, `chatbot.css`.
+2. Replace the contents of `config.js` with your shop data, especially the WhatsApp number. The number `6281200000000` in that file is only an example and must be changed.
+3. Paste this snippet before `</body>` on your page:
 
 ```html
 <link rel="stylesheet" href="chatbot.css" />
@@ -23,82 +37,63 @@ Vanilla HTML, CSS, dan JavaScript. Tanpa build step, tanpa dependensi, tanpa ser
 <script src="chatbot.js"></script>
 ```
 
-Selesai. Tombol "Tanya toko" muncul di pojok kanan bawah.
+Done. The "Tanya toko" button appears in the bottom right corner.
 
-Untuk mencoba demo lokal, buka `index.html` langsung di browser, atau jalankan server statis sederhana:
+To try the demo locally, open `index.html` directly in a browser, or run a simple static server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-lalu buka `http://localhost:8000`.
+then open `http://localhost:8000`.
 
-## Cara ganti config
+## Usage
 
-Semua data toko ada di satu file, `config.js`:
+All shop data lives in one file, `config.js`. You do not need to understand programming to edit it; change the text between the quotes, one field at a time:
 
-- `namaToko`, nama yang tampil di kepala chat
-- `sapaan`, pesan pertama dari chatbot
-- `jamBuka`, teks jam operasional
-- `lokasi` dan `mapsUrl`, alamat dan tautan peta
-- `pembayaran`, teks metode bayar yang diterima toko. Boleh dikosongkan, chatbot akan mengarahkan ke admin
-- `pengiriman`, teks cara pengiriman dan ongkir. Boleh dikosongkan, chatbot akan mengarahkan ke admin
-- `whatsapp`, nomor admin format `62xxxxxxxxxxx` tanpa tanda `+` dan tanpa spasi
-- `katalog`, daftar produk. Tiap produk punya `id` unik, `nama`, `harga` dalam rupiah berupa angka, dan `satuan`
+- `namaToko`: the shop name shown in the chat header
+- `sapaan`: the chatbot's first message
+- `jamBuka`: opening hours text
+- `lokasi` and `mapsUrl`: address and map link
+- `pembayaran`: accepted payment methods. May be left empty; the chatbot then directs customers to the admin
+- `pengiriman`: delivery and shipping cost text. May be left empty; the chatbot then directs customers to the admin
+- `whatsapp`: the admin number in `62xxxxxxxxxxx` format, without `+` and without spaces. For example, `0812-3456-7890` is written as `6281234567890`
+- `katalog`: the product list. Each product has a unique `id`, a `nama` (name), a `harga` (price in rupiah, as a number), and a `satuan` (unit)
 
-Contoh menambah produk:
-
-```js
-{ id: "es-teh", nama: "Es Teh Manis", harga: 5000, satuan: "gelas" },
-```
-
-## Ganti jadi toko kamu, kira-kira 5 menit
-
-Tidak perlu paham pemrograman. Semua yang diganti ada di satu file, `config.js`. Buka file itu, lalu ubah tulisan di antara tanda kutip, satu per satu:
-
-1. `namaToko` — ganti `Kedai Kopi Senja (Contoh)` jadi nama toko kamu.
-2. `whatsapp` — ganti `6281200000000` jadi nomor WhatsApp admin toko kamu. Awali `62`, tanpa `+`, tanpa spasi. Contoh: nomor `0812-3456-7890` ditulis `6281234567890`.
-3. `jamBuka` dan `lokasi` — tulis jam buka dan alamat toko kamu apa adanya.
-4. `katalog` — ganti daftar produk contoh jadi produk kamu. Satu produk satu baris, contohnya:
+Adding a product is one line:
 
 ```js
 { id: "nasi-ayam", nama: "Nasi Ayam Geprek", harga: 15000, satuan: "porsi" },
 ```
 
-   - `id`: nama pendek produk, huruf kecil, tanpa spasi, tiap produk beda.
-   - `nama`: nama yang dibaca pelanggan.
-   - `harga`: angka saja, tanpa titik dan tanpa `Rp`. Lima belas ribu ditulis `15000`.
-   - `satuan`: misalnya `porsi`, `gelas`, `pcs`, atau `kg`.
-   - Mau tambah produk? Salin satu baris, ganti isinya. Mau hapus? Hapus barisnya. Jangan lupa koma di akhir tiap baris.
-5. Simpan, lalu muat ulang halaman demo. Tekan **Tanya toko**, tanya `katalog`, dan coba susun satu order sampai tombol WhatsApp muncul.
+- `id`: a short product name, lowercase, no spaces, different for every product
+- `nama`: the name customers read
+- `harga`: a number only, no thousand separators and no `Rp`. Fifteen thousand is written `15000`
+- `satuan`: for example `porsi` (portion), `gelas` (glass), `pcs`, or `kg`
 
-Kalau halaman kosong atau tombol tidak muncul, biasanya ada koma atau tanda kutip yang terhapus. Bandingkan dengan contoh di atas, atau unduh ulang `config.js` dari repo ini dan ulangi pelan-pelan.
+Save, reload the page, tap **Tanya toko**, ask for `katalog`, and build one order until the WhatsApp button appears. If the page is blank or the button does not appear, a comma or quote was probably deleted; compare with the example above, or download `config.js` again and repeat slowly. If the button appears but orders do not arrive, open the browser console (F12, Console tab) and read the config warnings described under Features.
 
-Kalau tombol muncul tapi order tidak sampai, buka console browser (F12, tab Console). Chatbot menulis peringatan bahasa awam di sana kalau ada yang keliru di `config.js`: nomor WhatsApp masih nomor contoh atau diawali `0`, katalog kosong, `id` produk dobel, atau `harga` tertulis pakai kutip. Peringatan itu cuma buat kamu yang memasang, pelanggan tidak melihatnya, dan chatbot tetap jalan.
+## How it works
 
-## Cara kerja
+`config.js` holds the shop data. `logic.js` holds the pure logic: keyword intent matching, rupiah formatting, cart operations, and order summary text. `chatbot.js` renders the chat widget and wires user input to that logic, and `chatbot.css` styles it. Nothing is sent to any server; the only outbound link is `wa.me`, opened when the customer presses the send-order button.
 
-- Quick reply untuk katalog, harga, jam buka, lokasi, cara pesan, pembayaran, pengiriman, dan keranjang
-- Pertanyaan bebas dicocokkan dengan kata kunci bahasa Indonesia di `logic.js`
-- Keranjang disusun dari tombol "+ Keranjang" pada daftar produk
-- Ringkasan order membuka tautan `wa.me` dengan pesan yang sudah terisi, pelanggan tinggal menekan kirim di WhatsApp
-- Logika murni, pencocokan intent, format rupiah, keranjang, dan ringkasan order, terpisah di `logic.js` dan dites dengan tes bawaan Node:
+Tests (Node.js, no dependencies):
 
 ```bash
 node --test
 ```
 
-## Batasan, dibaca dulu
+## Limitations
 
-- Ini **rule-based, bukan AI**. Chatbot hanya memahami kata kunci yang sudah ditentukan. Pertanyaan di luar itu dijawab dengan pengakuan tidak paham dan arahan ke admin.
-- Tidak ada pembayaran, stok, atau pencatatan order otomatis. Order berakhir sebagai pesan WhatsApp, admin yang mengonfirmasi stok dan pembayaran.
-- Keranjang hilang saat halaman dimuat ulang, karena tidak disimpan di mana pun.
-- Tidak ada data yang dikirim ke server mana pun. Satu-satunya tautan keluar adalah `wa.me` saat pelanggan sendiri menekan tombol kirim order.
+- This is **rule-based, not AI**. The chatbot only understands the keywords defined in `logic.js`. Questions outside that set get an honest "I don't understand" reply and a pointer to the admin.
+- No payments, stock tracking, or automatic order recording. An order ends as a WhatsApp message; the admin confirms stock and payment.
+- The cart is lost when the page reloads, because it is not stored anywhere.
+- No data is sent to any server.
 
-## Sudah coba?
+## Feedback
 
-Kalau kamu memasang ini di toko atau website klien, cerita singkatnya sangat membantu: toko apa, bagian mana yang membingungkan, pertanyaan pelanggan apa yang belum bisa dijawab. Buka issue di https://github.com/yiaw/chatbot-faq-umkm/issues. Pertanyaan dan keluhan juga diterima di sana, itu bahan perbaikan berikutnya.
+If you install this for your shop or a client's website, a short report helps a lot: what kind of shop, which part was confusing, which customer questions it could not answer. Open an issue at https://github.com/yiaw/chatbot-faq-umkm/issues. Questions and complaints are welcome there too; they are the input for the next improvement.
 
-## Lisensi
+## License
 
-MIT, lihat [LICENSE](LICENSE). Bebas dipakai untuk usaha kamu, termasuk komersial.
+MIT. See [LICENSE](LICENSE). Free to use for your business, including commercially.
