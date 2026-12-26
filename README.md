@@ -1,6 +1,8 @@
+<p align="center"><img src="assets/logo.svg" width="96" alt="Logo Chatbot FAQ UMKM"></p>
+
 # Chatbot FAQ UMKM
 
-**▶ Coba demo langsung, tanpa pasang apa pun: https://dikri-shadow.github.io/chatbot-faq-umkm/**
+**▶ Coba demo langsung, tanpa pasang apa pun: https://yiaw.github.io/chatbot-faq-umkm/**
 
 Bisa dibuka dari HP. Tekan tombol **Tanya toko** di pojok kanan bawah, tanya katalog atau harga, susun keranjang, lalu lihat ringkasan order yang siap dikirim ke WhatsApp. Demo memakai toko fiktif berlabel contoh, Kedai Kopi Senja. Tokonya tidak nyata.
 
@@ -95,7 +97,7 @@ node --test
 
 ## Sudah coba?
 
-Kalau kamu memasang ini di toko atau website klien, cerita singkatnya sangat membantu: toko apa, bagian mana yang membingungkan, pertanyaan pelanggan apa yang belum bisa dijawab. Buka issue di https://github.com/Dikri-Shadow/chatbot-faq-umkm/issues — pertanyaan dan keluhan juga diterima di sana, itu bahan perbaikan berikutnya.
+Kalau kamu memasang ini di toko atau website klien, cerita singkatnya sangat membantu: toko apa, bagian mana yang membingungkan, pertanyaan pelanggan apa yang belum bisa dijawab. Buka issue di https://github.com/yiaw/chatbot-faq-umkm/issues. Pertanyaan dan keluhan juga diterima di sana, itu bahan perbaikan berikutnya.
 
 ## Lisensi
 
