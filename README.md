@@ -94,6 +94,15 @@ node --test
 
 If you install this for your shop or a client's website, a short report helps a lot: what kind of shop, which part was confusing, which customer questions it could not answer. Open an issue at https://github.com/yiaw/chatbot-faq-umkm/issues. Questions and complaints are welcome there too; they are the input for the next improvement.
 
+## Checking your keywords
+
+If you edit the keyword lists in `logic.js`, run the checker before publishing. Intents are tested top to bottom and keywords match as word prefixes, so a duplicated keyword, a longer keyword shadowed by a shorter earlier one (for example `bayar` before `bayar dimana`), or a keyword containing uppercase letters or punctuation (for example `e-wallet`, which never matches after normalization) silently never fires. The checker reads `logic.js` as text and reports all three:
+
+```bash
+python3 tools/cek_intent.py
+python3 tools/test_cek_intent.py
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Free to use for your business, including commercially.
